@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snake Pro - 升级版贪吃蛇</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1>Snake Pro</h1>
+      <div class="stats">
+        <span>分数 <strong id="score">0</strong></span>
+        <span>最高分 <strong id="bestScore">0</strong></span>
+      </div>
+    </header>
+
+    <section class="menu-card" id="menuCard">
+      <h2>开始游戏</h2>
+      <div class="field">
+        <label for="playerName">昵称</label>
+        <input id="playerName" type="text" maxlength="12" placeholder="玩家" />
+      </div>
+      <div class="field">
+        <label for="difficulty">难度</label>
+        <select id="difficulty">
+          <option value="easy">简单</option>
+          <option value="normal" selected>普通</option>
+          <option value="hard">困难</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button id="startBtn">开始</button>
+        <button id="pauseBtn" disabled>暂停</button>
+      </div>
+      <p class="hint">电脑：方向键 / WASD。手机：下方触控按钮。</p>
+    </section>
+
+    <section class="game-area">
+      <canvas id="gameCanvas" width="420" height="420" aria-label="贪吃蛇游戏画布"></canvas>
+      <div id="message" class="message">点击开始进入游戏</div>
+    </section>
+
+    <section class="controls" aria-label="手机触控方向键">
+      <button class="dir up" data-dir="up">▲</button>
+      <button class="dir left" data-dir="left">◀</button>
+      <button class="dir down" data-dir="down">▼</button>
+      <button class="dir right" data-dir="right">▶</button>
+    </section>
+
+    <section class="rank-card">
+      <h3>本地排行榜（Top 5）</h3>
+      <ol id="rankList"></ol>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
